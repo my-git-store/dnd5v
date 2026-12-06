@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { NButton, NSpin } from 'naive-ui'
 import { useCharacterSheet } from '@/composables/useCharacterSheet'
+import { isEmbeddedCharacterSheet } from '@/api/characterApi'
 
 type Emits = {
     create: []
@@ -19,6 +20,6 @@ const emit = defineEmits<Emits>()
     <div v-else-if="loadError" role="alert">
         <p>{{ loadError }}</p>
         <NButton type="primary" @click="load">Повторить</NButton>
-        <NButton @click="emit('create')">Создать персонажа</NButton>
+        <NButton v-if="!isEmbeddedCharacterSheet" @click="emit('create')">Создать персонажа</NButton>
     </div>
 </template>

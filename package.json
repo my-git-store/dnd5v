@@ -18,6 +18,7 @@
     "axios": "^1.13.6",
     "maska": "^3.2.0",
     "naive-ui": "^2.45.3",
+    "penpal": "^8.0.1",
     "socket.io-client": "^4.8.3",
     "tailwindcss": "^4.3.1",
     "vfonts": "^0.0.3",

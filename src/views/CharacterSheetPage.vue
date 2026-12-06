@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { disconnectCharacterApi } from '@/api/characterApi'
 import { NButton, NTab, NTabs } from 'naive-ui'
 import { useModalUtil } from '@/composables/useModal'
 import CharacterSheetHeader from '@/modules/character-identity/components/CharacterSheetHeader.vue'
@@ -29,6 +30,7 @@ const {
     isLoading,
     loadError,
     load,
+    save,
     createCharacter: createSheetCharacter,
 } = useCharacterSheet()
 
@@ -47,6 +49,10 @@ function createCharacter() {
     }
     createSheetCharacter()
 }
+
+watch(character, save, { deep: true })
+
+onBeforeUnmount(disconnectCharacterApi)
 
 onMounted(() => {
     load()

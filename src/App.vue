@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// import CharacterSheetPage from '@/views/CharacterSheetPage.vue'
+import CharacterSheetPage from '@/views/CharacterSheetPage.vue'
 import {
     NConfigProvider,
     NDialogProvider,
@@ -15,6 +15,8 @@ import { computed, ref } from 'vue';
 import colors from "tailwindcss/colors";
 
 import MonsterSheetPage from './modules/monster/views/MonsterSheetPage.vue';
+
+const isCharacterSheet = new URLSearchParams(window.location.search).get('sheet') === 'character';
 
 const tailwindColors = colors;
 
@@ -124,7 +126,8 @@ const themeNaive = computed(() => {
                 <n-modal-provider>
                     <n-message-provider placement="bottom-right" :duration="3000" :closable="true">
                         <NScrollbar class="h-[800px]">
-                            <MonsterSheetPage class="overflow-auto w-[1000px]" />
+                            <CharacterSheetPage v-if="isCharacterSheet" class="overflow-auto" />
+                            <MonsterSheetPage v-else class="overflow-auto w-[1000px]" />
                         </NScrollbar>
                     </n-message-provider>
                 </n-modal-provider>
